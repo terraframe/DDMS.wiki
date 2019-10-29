@@ -1,8 +1,4 @@
 # DDMS
-* [IRS And Query Builders][irsandqb]
-  * [Area Planned Targets][apt]
-  * [Rollups][rollups]
-* [Runway Metadata Update Process][rwmetadataupdate]
 * [Geoprism BIRT Javascript][birtjavascript]
 * [Offline Basemap Management][offlinebasemap]
 * [DHIS2 Environment Setup][dhis2env]
@@ -10,6 +6,10 @@
 * [Google Tag Manager Setup][tagmanager]
 * [ODK Environment Setup][odkenv]
 * [How Grids Work][howgrids]
+* [IRS And Query Builders][irsandqb]
+  * [Area Planned Targets][apt]
+  * [Rollups][rollups]
+* [Runway Metadata Update Process][rwmetadataupdate]
 
 
 [apt]: https://github.com/terraframe/DDMS/wiki/Area-Planned-Targets
