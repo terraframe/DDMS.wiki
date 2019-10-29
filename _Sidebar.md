@@ -9,6 +9,7 @@
 * [HTTPS Setup with Lets Encrypt][letsencrypt]
 * [Google Tag Manager Setup][tagmanager]
 * [ODK Environment Setup][odkenv]
+* [How Grids Work][howgrids]
 
 
 [apt]: https://github.com/terraframe/DDMS/wiki/Area-Planned-Targets
@@ -21,3 +22,4 @@
 [letsencrypt]: https://github.com/terraframe/DDMS/wiki/HTTPS-Setup-with-Lets-Encrypt
 [tagmanager]: https://github.com/terraframe/DDMS/wiki/Google-Tag-Manager-Setup
 [odkenv]: https://github.com/terraframe/DDMS/wiki/ODK-Environment-Setup
+[howgrids]: https://github.com/terraframe/DDMS/wiki/How-Grids-Work
