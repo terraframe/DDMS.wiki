@@ -8,6 +8,7 @@
 * [DHIS2 Environment Setup][dhis2env]
 * [HTTPS Setup with Lets Encrypt][letsencrypt]
 * [Google Tag Manager Setup][tagmanager]
+* [ODK Environment Setup][odkenv]
 
 
 [apt]: https://github.com/terraframe/DDMS/wiki/Area-Planned-Targets
@@ -19,3 +20,4 @@
 [dhis2env]: https://github.com/terraframe/DDMS/wiki/DHIS2-Environment-Setup
 [letsencrypt]: https://github.com/terraframe/DDMS/wiki/HTTPS-Setup-with-Lets-Encrypt
 [tagmanager]: https://github.com/terraframe/DDMS/wiki/Google-Tag-Manager-Setup
+[odkenv]: https://github.com/terraframe/DDMS/wiki/ODK-Environment-Setup
