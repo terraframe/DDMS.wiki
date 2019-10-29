@@ -1,7 +1,7 @@
 # DDMS
 * [Area Planned Targets][apt]
-* * [IRS And Query Builders][irsandqb]
-* * [Rollups][rollups]
+  * [IRS And Query Builders][irsandqb]
+  * [Rollups][rollups]
 
 
 [apt]: https://github.com/terraframe/DDMS/wiki/Area-Planned-Targets
