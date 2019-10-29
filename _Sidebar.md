@@ -5,6 +5,7 @@
 * [Runway Metadata Update Process][rwmetadataupdate]
 * [Geoprism BIRT Javascript][birtjavascript]
 * [Offline Basemap Management][offlinebasemap]
+* [DHIS2 Environment Setup][dhis2env]
 
 
 [apt]: https://github.com/terraframe/DDMS/wiki/Area-Planned-Targets
@@ -13,3 +14,4 @@
 [rwmetadataupdate]: https://github.com/terraframe/DDMS/wiki/Runway-Metadata-Update-Process
 [birtjavascript]: https://github.com/terraframe/DDMS/wiki/Geoprism-BIRT-Javascript
 [offlinebasemap]: https://github.com/terraframe/DDMS/wiki/Offline-Basemap-Management
+[dhis2env]: https://github.com/terraframe/DDMS/wiki/DHIS2-Environment-Setup
