@@ -20,6 +20,7 @@ First set up your Postgres. Look at this SQL and do what it says. You probably c
 ODK Aggregate is a WAR which can be downloaded here:  
 
 [ODKAggregate.war](https://github.com/terraframe/DDMS/raw/master/installer-stage/tomcat/webapps/ODKAggregate.war)
+
 [Official Download Link](https://github.com/opendatakit/aggregate/releases/tag/v1.4.15_Production)  
 
 Copy (and extract) the WAR file to your tomcat webapps directory.  
