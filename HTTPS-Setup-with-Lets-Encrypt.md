@@ -31,10 +31,10 @@ This guide requires the installation and setup of a few pieces of software. Addi
     *   Save this file as
 
         `C:\ssl-working\acme_client.jar`
-7.  Install [OpenSSL](/wiki/show/MDSS/OpenSSL).
+7.  Install OpenSSL.
 
     *   [Download OpenSSL here.](http://gnuwin32.sourceforge.net/packages/openssl.htm)
-    *   Install it to C:\ssl-working\[GnuWin32](/wiki/show/MDSS/GnuWin32)
+    *   Install it to C:\ssl-working\GnuWin32
 8.  If you encounter any errors during this process, a log file may be generated in `C:\var\log\acme\acme.log`. You may look at this log file for more information, and if you're asking your support staff for help **be sure to include this log file!**
 
 # Generate and Download PEM Certificates
