@@ -5,16 +5,16 @@ _**<span style="color:#808080">Google Docs Reference: [https://support.google.c
 
 ## Tag Manager Implementation in DDMS
 
-While Tag Manager is predominantly managed throught the Tag Manager interface there is some configuration that must happen in the DDMS code base.  Primarily there is a need to capture events (AJAX) and send useful information to Tag Manager in a flexible way. [TerraFrame](/wiki/show/MDSS/TerraFrame) has implemented these hooks in a way where AJAX requests are captured to provide enough information to support the current need for Tag Manager configuration as well as future modifcation.  
+While Tag Manager is predominantly managed through the Tag Manager interface there is some configuration that must happen in the DDMS code base.  Primarily there is a need to capture events (AJAX) and send useful information to Tag Manager in a flexible way. TerraFrame has implemented these hooks in a way where AJAX requests are captured to provide enough information to support the current need for Tag Manager configuration as well as future modification.  
 
 ## Basic Setup Overview
 
-1.  If you're organization doesn't have one allready, setup a Google account that will be used to manage and store analytics data.
+1.  If you're organization doesn't have one already, setup a Google account that will be used to manage and store analytics data.
 2.  Create a new Tag Manager account. You can have multiple Tag Manager accounts under one Google account. This is how you can manage analytics for multiple deployments through one administrative account.
 3.  Prepare the default Tag Manger configuration container by replacing all the Tag Manager and Google Analytics account ID's using find and replace. 
 4.  Import the modified default Tag Manager configuration container to the new account.
-5.  Register the Tag Manager accont ID code with the deployed system using the DDMS manager.
-6.  Validate the Analytics instalation. 
+5.  Register the Tag Manager account ID code with the deployed system using the DDMS manager.
+6.  Validate the Analytics installation. 
 
 ### 1\. Setup A Google Account 
 
@@ -44,19 +44,19 @@ A configuration container is a configuration in JSON format that defines the Tag
 1.  Locate the default container configuration at <span style="color:#ff0000">..future releases will include a reference to a configuration file..</span>
 2.  Open the container configuration file with a text editor (EX: Notepad).
 3.  Search for and replace all existing Tag Manager IDs with your Tag Manager id. Tag Manager IDs start with "GTM-" followed by 6 to 7 characters. 
-    *   You can find your Tag Manager ID by navigating to 'Admin/Install Google Tag Manager' from your newly created Tag Manager Account. The ID is embeded in the tracking snippet. See the image in the last section (above) for an example.
+    *   You can find your Tag Manager ID by navigating to 'Admin/Install Google Tag Manager' from your newly created Tag Manager Account. The ID is embedded in the tracking snippet. See the image in the last section (above) for an example.
 4.  Search for and replace all existing Google Analytics IDs with your Google Analytics ID. Google Analytics IDs start with "UA-" followed by 6 to 8 numbers and a trailing "-1" (ex: UA-xxxxxxx-x).
     *   You can find your Google Analytics ID by navigating to 'Admin/Property Settings' from you Google Analytics account. The tracking ID should be at the top.
 5.  Save the modified container configuration file.
 
 ### 4\. Import The Modified Configuration Container
 
-Configuration containers can be imported to an account to ease replication of configurations accross accounts. 
+Configuration containers can be imported to an account to ease replication of configurations across accounts. 
 
 1.  In Tag Manager navigate to 'Admin/Import Container'.
 2.  Click the "choose container file" button and navigate to the file you just modified in the last step.
 3.  At this point you haven't created a workspace yet so click "New" under the "Choose workspace" section. This will open a modal where you will need to give the workspace a name. 
-4.  Select the "Overwright" option in the last section. 
+4.  Select the "Overwrite" option in the last section. 
 5.  Click "Confirm"
 
 _**<span style="color:#808080">Google Docs Reference:  [https://support.google.com/tagmanager/answer/6106997?hl=en](https://support.google.com/tagmanager/answer/6106997?hl=en)</span>**_
@@ -69,7 +69,7 @@ Your Google Tag Manager account must be registered with DDMS to configure the ba
 1.  Open the DDMS Manager and stop DDMS if it is running. The DDMS Manager must be stopped when modifying system configuration settings.
 2.  Click on the settings button.
 3.  Enter your Tag Manager and Google Analytics codes into relevant fields.
-    *   You can find your Tag Manager ID by navigating to 'Admin/Install Google Tag Manager' from your newly created Tag Manager Account. The ID is embeded in the tracking snippet. See the image in the last section (above) for an example.
+    *   You can find your Tag Manager ID by navigating to 'Admin/Install Google Tag Manager' from your newly created Tag Manager Account. The ID is embedded in the tracking snippet. See the image in the last section (above) for an example.
     *   You can find your Google Analytics ID by navigating to 'Admin/Property Settings' from you Google Analytics account. The tracking ID should be at the top.
 4.  Save and start DDMS.
 
