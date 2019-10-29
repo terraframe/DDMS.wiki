@@ -15,7 +15,7 @@ For this project we're using DDMS master (trunk). We are not branching. You will
 
 First set up your Postgres. Look at this SQL and do what it says. You probably can't just run the file as is.  
 
-[Postgres setup.sql](https://bigfiles.assembla.com/spaces/MDSS/documents/download/avBODS9Vmr55nMdmr6CpXy)  
+[Postgres setup.sql](https://raw.githubusercontent.com/terraframe/DDMS/master/documents/wiki/odkenv/create_db_and_user.sql)  
 
 ODK Aggregate is a WAR which can be downloaded here:  
 
@@ -24,8 +24,8 @@ ODK Aggregate is a WAR which can be downloaded here:
 Copy (and extract) the WAR file to your tomcat webapps directory.  
 
 Download these files and put them into `webapps/ODKAggregate/WEB-INF/classes`. You will need to modify jdbc.properties to set your Postgres port. You also open up `security.properties` and set `security.server.hostname` to your internal ip address (NOT LOCALHOST and not 127.0.0.1). You can find your internal ip address using ifconfig (inet addr of your network adapter).  
-[jdbc.properties](https://app.assembla.com/spaces/MDSS/documents/byzSZem3Kr6l8wdmr6QqzO/download/byzSZem3Kr6l8wdmr6QqzO?notinline=true)  
-[security.properties](https://app.assembla.com/spaces/MDSS/documents/bRiFFqm3Kr6lL_acwqjQXA/download/bRiFFqm3Kr6lL_acwqjQXA?notinline=true)  
+[jdbc.properties](https://raw.githubusercontent.com/terraframe/DDMS/master/documents/wiki/odkenv/jdbc.properties)  
+[security.properties](https://raw.githubusercontent.com/terraframe/DDMS/master/documents/wiki/odkenv/security.properties)  
 
 Once running you should be able to hit ODKAggregate at:  
 
@@ -51,7 +51,7 @@ Once Intellij is running, you can access the AVD Manager from [Tools -> Android 
 
 Now launch the AVD manager and starting walking through the prompts, selecting whatever android device you want to run. Make sure you select one that has the play store:  
 
-[https://i.stack.imgur.com/u14Xf.png](https://i.stack.imgur.com/u14Xf.png)  
+![](https://raw.githubusercontent.com/terraframe/DDMS/master/documents/wiki/odkenv/avdmanager.png)
 
 Once your emulator is running, download ODK Collect from the play store.  
 
@@ -61,7 +61,7 @@ http://172.16.5.8:8080/ODKAggregate
 
 Now all that's left to do is upload some forms to your ODKAggregate server, you can use these as an example:  
 
-[ddms_states_districts.xml](https://app.assembla.com/spaces/MDSS/documents/aapd-4m3Wr6ioyacwqEsg8/download/aapd-4m3Wr6ioyacwqEsg8?notinline=true)  
-[itemsets.csv](https://app.assembla.com/spaces/MDSS/documents/axRySmm3Wr6iofdmr6bg7m/download/axRySmm3Wr6iofdmr6bg7m?notinline=true)  
+[ddms_states_districts.xml](https://raw.githubusercontent.com/terraframe/DDMS/master/documents/wiki/odkenv/ddms_states_districts.xml)  
+[itemsets.csv](https://raw.githubusercontent.com/terraframe/DDMS/master/documents/wiki/odkenv/itemsets.csv)  
 
 Once the forms exist on your ODKAggregate server, you can pull them onto your ODK Collect. Once they're pulled into ODK Collect, you can use "Create new blank form" to enter data based on that form definition.
