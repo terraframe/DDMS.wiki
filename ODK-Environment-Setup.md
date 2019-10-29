@@ -4,12 +4,12 @@ For this project we're using DDMS master (trunk). We are not branching. You will
 
 1.  Update to head (resolve conflicts, etc). Build the DDMS project.
 2.  Using an FTP client, download Indiaddms(1617)date.zip.
-3.  Create a launch configuration, call it [Restore Indiaddms (date)]. Your main class is [dss.vector.solutions.util.[BackupDevImporter](/wiki/show/MDSS/BackupDevImporter)]. In arguments, paste the exact path to your downloaded backup file.
-    1.  Check the bin setting in database.properties (ex: databaseBinDirectory=/usr/lib/postgresql/9.4/bin)
-    2.  Check deploy.root setting in terraframe.properties (ex: deploy.root=/home/justin/development/tomcat8)
-    3.  Check local.root setting in terraframe.properties (ex: local.root=/home/justin/workspace/MDSS)
+3.  Create a launch configuration, call it `Restore Indiaddms (date)`. Your main class is `dss.vector.solutions.util.BackupDevImporter`. In arguments, paste the exact path to your downloaded backup file.
+    1.  Check the bin setting in database.properties (ex: `databaseBinDirectory=/usr/lib/postgresql/9.4/bin`)
+    2.  Check deploy.root setting in terraframe.properties (ex: `deploy.root=/home/justin/development/tomcat8`)
+    3.  Check local.root setting in terraframe.properties (ex: `local.root=/home/justin/workspace/MDSS`)
 4.  Run the launch. This will take some time as it will restore the backup.
-5.  In [MDSS/launches], run the [DDMS - Deploy] launch to deploy the new changes to your tomcat server.
+5.  In `MDSS/launches`, run the `DDMS - Deploy` launch to deploy the new changes to your tomcat server.
 
 ## ODK Aggregate
 
@@ -23,7 +23,7 @@ ODK Aggregate is a WAR which can be downloaded here:
 
 Copy (and extract) the WAR file to your tomcat webapps directory.  
 
-Download these files and put them into [webapps/ODKAggregate/WEB-INF/classes]. You will need to modify jdbc.properties to set your Postgres port. You also open up [security.properties] and set [security.server.hostname] to your internal ip address (NOT LOCALHOST and not 127.0.0.1). Your can find your internal ip address using ifconfig (inet addr of your network adapter).  
+Download these files and put them into `webapps/ODKAggregate/WEB-INF/classes`. You will need to modify jdbc.properties to set your Postgres port. You also open up `security.properties` and set `security.server.hostname` to your internal ip address (NOT LOCALHOST and not 127.0.0.1). You can find your internal ip address using ifconfig (inet addr of your network adapter).  
 [jdbc.properties](https://app.assembla.com/spaces/MDSS/documents/byzSZem3Kr6l8wdmr6QqzO/download/byzSZem3Kr6l8wdmr6QqzO?notinline=true)  
 [security.properties](https://app.assembla.com/spaces/MDSS/documents/bRiFFqm3Kr6lL_acwqjQXA/download/bRiFFqm3Kr6lL_acwqjQXA?notinline=true)  
 
@@ -43,7 +43,7 @@ Download and install android studio.
 
 Once installed, this command launches intellij for me although it obviously depends on where you installed android-studio:  
 
-/usr/local/android-studio/bin/studio.sh  
+`/usr/local/android-studio/bin/studio.sh`
 
 Once Intellij is running, you can access the AVD Manager from [Tools -> Android -> AVD Manager], or so they say. This didn't work out of the box for me, so if you're in the same situation follow this guy's advice:  
 
@@ -55,9 +55,9 @@ Now launch the AVD manager and starting walking through the prompts, selecting w
 
 Once your emulator is running, download ODK Collect from the play store.  
 
-Open ODK Collect and in the server settings put the same internal IP address that we placed into [security.properties] up above. Your sever url should look something like:  
+Open ODK Collect and in the server settings put the same internal IP address that we placed into `security.properties` up above. Your sever url should look something like:  
 
-http://172.16.5.8:8080/ODKAggregate  
+http://172.16.5.8:8080/ODKAggregate
 
 Now all that's left to do is upload some forms to your ODKAggregate server, you can use these as an example:  
 
