@@ -6,8 +6,6 @@ The one dimensional grid functionality works as following. The grid attribute al
 
 The terms are E, N, NE, etc. The fields are "gridBool" and "gridInteger". When these are represented in excel, they're all represented as columns. So, in our excel format, this would be represented as 8 * 2 = 16 separate columns, and each row would be a new entry into the table.  
 
-<big>UML Diagram</big>  
-
 
 ```
                                +-------------------+
