@@ -2,7 +2,7 @@
 * [Area Planned Targets][apt]
   * [IRS And Query Builders][irsandqb]
   * [Rollups][rollups]
-  * [Runway Metadata Update Process][rwmetadataupdate]
+* [Runway Metadata Update Process][rwmetadataupdate]
 
 
 [apt]: https://github.com/terraframe/DDMS/wiki/Area-Planned-Targets
