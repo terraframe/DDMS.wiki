@@ -6,6 +6,7 @@
 * [Geoprism BIRT Javascript][birtjavascript]
 * [Offline Basemap Management][offlinebasemap]
 * [DHIS2 Environment Setup][dhis2env]
+* [HTTPS Setup with Lets Encrypt][letsencrypt]
 
 
 [apt]: https://github.com/terraframe/DDMS/wiki/Area-Planned-Targets
@@ -15,3 +16,4 @@
 [birtjavascript]: https://github.com/terraframe/DDMS/wiki/Geoprism-BIRT-Javascript
 [offlinebasemap]: https://github.com/terraframe/DDMS/wiki/Offline-Basemap-Management
 [dhis2env]: https://github.com/terraframe/DDMS/wiki/DHIS2-Environment-Setup
+[letsencrypt]: https://github.com/terraframe/DDMS/wiki/HTTPS-Setup-with-Lets-Encrypt
