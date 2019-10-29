@@ -1,6 +1,6 @@
 # DDMS
-* [Area Planned Targets][apt]
-  * [IRS And Query Builders][irsandqb]
+* [IRS And Query Builders][irsandqb]
+  * [Area Planned Targets][apt]
   * [Rollups][rollups]
 * [Runway Metadata Update Process][rwmetadataupdate]
 * [Geoprism BIRT Javascript][birtjavascript]
