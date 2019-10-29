@@ -1,8 +1,8 @@
-![](https://www.assembla.com//spaces/MDSS/documents/b42X-irrar5iOgacwqjQYw/download/b42X-irrar5iOgacwqjQYw)![](https://www.assembla.com//spaces/MDSS/documents/b_IuB8rrar5j_dacwqjQYw/download/b_IuB8rrar5j_dacwqjQYw)
+![](https://raw.githubusercontent.com/terraframe/DDMS/master/documents/wiki/irsandqb/domain1.jpeg)![](https://raw.githubusercontent.com/terraframe/DDMS/master/documents/wiki/irsandqb/domain2.jpeg)
 
 In order to help us learn how this system works better, lets follow it through with an example use case:
 
-### ![](https://www.assembla.com//spaces/MDSS/documents/cz1do8p14r5jT8acwqjQXA/download/cz1do8p14r5jT8acwqjQXA)
+### ![](https://raw.githubusercontent.com/terraframe/DDMS/master/documents/wiki/irsandqb/table.png)
 
 ## Query Construction
 
@@ -16,11 +16,11 @@ This phase is dominated by the powerful ValueQueryParser, provided by Runway SDK
 
 Aggregation Level
 
-The ValueQuery WHERE criteria pertaining to _aggregation_level_ is set from the incoming XML via the _<criteria>_ tag. The IRS codebase contains a class called CriteriaInterceptor which is used to detect the current aggregation level, and the IRSQB hasLevel1 will read it from the CriteriaInterceptor. These aggregation levels refer to whether or not the end query includes data from this level. If the user does not specify any levels, then all levels are included.
+The ValueQuery WHERE criteria pertaining to `aggregation level` is set from the incoming XML via the `<criteria>` tag. The IRS codebase contains a class called CriteriaInterceptor which is used to detect the current aggregation level, and the IRSQB hasLevel1 will read it from the CriteriaInterceptor. These aggregation levels refer to whether or not the end query includes data from this level. If the user does not specify any levels, then all levels are included.
 
 ### 2\. Construct
 
-This is where the real magic happens and it all centers around the _requiredAliases_ IRS variable. _requiredAliases_ maintains a current list of all the columns to be included in the final query, and the columns are grouped depending on which view they are associated with. In our current example, this is what the _requiredAliases_ variable gets set to:
+This is where the real magic happens and it all centers around the `requiredAliases` IRS variable. `requiredAliases` maintains a current list of all the columns to be included in the final query, and the columns are grouped depending on which view they are associated with. In our current example, this is what the `requiredAliases` variable gets set to:
 
 <pre><span style="color:#666666">{</span> <span style="color:#555555">   </span><span style="color:#555555">resourceTargetView=</span><span style="color:#555555">   </span><span style="color:#666666">[  </span>
 <span style="color:#555555">   </span><span style="color:#666666">]</span><span style="color:#666666">,</span> <span style="color:#555555">   </span><span style="color:#555555">sprayView=</span><span style="color:#555555">   </span><span style="color:#666666">[</span> <span style="color:#555555">   </span><span style="color:#555555">   </span><span style="color:#555555">id</span><span style="color:#666666">,</span> <span style="color:#555555">   </span><span style="color:#555555">   </span><span style="color:#555555">sprayteam_defaultLocale</span><span style="color:#666666">,</span> <span style="color:#555555">   </span><span style="color:#555555">   </span><span style="color:#555555">dategroup_epiweek</span><span style="color:#666666">,</span> <span style="color:#555555">   </span><span style="color:#555555">   </span><span style="color:#555555">brand</span><span style="color:#666666">,</span> <span style="color:#555555">   </span><span style="color:#555555">   </span><span style="color:#555555">spray_date</span><span style="color:#666666">,</span> <span style="color:#555555">   </span><span style="color:#555555">   </span><span style="color:#555555">disease</span><span style="color:#666666">,</span> <span style="color:#555555">   </span><span style="color:#555555">   </span><span style="color:#555555">activeIngredient_spray</span> <span style="color:#555555">   </span><span style="color:#666666">]</span><span style="color:#666666">,</span> <span style="color:#555555">   </span><span style="color:#555555">plannedTeamRollup=</span><span style="color:#555555">   </span><span style="color:#666666">[  </span>
@@ -34,19 +34,19 @@ This is where the real magic happens and it all centers around the _requiredAlia
 <span style="color:#555555">   </span><span style="color:#666666">]</span><span style="color:#666666">,</span> <span style="color:#555555">   </span><span style="color:#555555">plannedTeam=</span><span style="color:#555555">   </span><span style="color:#666666">[  </span>
 <span style="color:#555555">   </span><span style="color:#666666">]</span><span style="color:#666666">,</span> <span style="color:#555555">   </span><span style="color:#555555">allActuals=</span><span style="color:#555555">   </span><span style="color:#666666">[</span> <span style="color:#555555">   </span><span style="color:#555555">   </span><span style="color:#555555">id</span><span style="color:#666666">,</span> <span style="color:#555555">   </span><span style="color:#555555">   </span><span style="color:#555555">sprayteam_defaultLocale</span><span style="color:#666666">,</span> <span style="color:#555555">   </span><span style="color:#555555">   </span><span style="color:#555555">dategroup_epiweek</span><span style="color:#666666">,</span> <span style="color:#555555">   </span><span style="color:#555555">   </span><span style="color:#555555">brand</span><span style="color:#666666">,</span> <span style="color:#555555">   </span><span style="color:#555555">   </span><span style="color:#555555">spray_date</span><span style="color:#666666">,</span> <span style="color:#555555">   </span><span style="color:#555555">   </span><span style="color:#555555">disease</span><span style="color:#666666">,</span> <span style="color:#555555">   </span><span style="color:#555555">   </span><span style="color:#555555">activeIngredient_spray</span> <span style="color:#555555">   </span><span style="color:#666666">]</span> <span style="color:#666666">}</span></pre>
 
-This is the JSON representation of the in memory java HashMap that this variable gets set to. Each one of these arrays in the hash map is the representation of a View that will get generated and used to build our final _SELECT_ statement.
+This is the JSON representation of the in memory java HashMap that this variable gets set to. Each one of these arrays in the hash map is the representation of a View that will get generated and used to build our final `SELECT` statement.
 
 About allActuals
 
-<div>In the system the recording phase (as opposed to planning) is often referred to actuals, so the The AllActuals View is calculated from the aggregates of spray data from levels 1, 2 and 3\. When the user selects, for example, epi_week, the system builds a column (_spray_date_) in the AllActuals view which is the aggregated _spray_date_ from all levels. This means, that in the final resultant _SELECT_ statement, the _spray_date_ is selected from the AllActuals view which includes the _spray_date_ from all spray levels. This AllActuals table contains both spray activity (number of houses sprayed, spray cans used, etc.) and spray targets (targets set on the spray date).</div>
+In the system the recording phase (as opposed to planning) is often referred to actuals, so the The AllActuals View is calculated from the aggregates of spray data from levels 1, 2 and 3\. When the user selects, for example, epi_week, the system builds a column (_spray_date_) in the AllActuals view which is the aggregated _spray_date_ from all levels. This means, that in the final resultant _SELECT_ statement, the _spray_date_ is selected from the AllActuals view which includes the _spray_date_ from all spray levels. This AllActuals table contains both spray activity (number of houses sprayed, spray cans used, etc.) and spray targets (targets set on the spray date).
 
 ResourceTargetView
 
-<div>This view aggregates the resource_target table, converting the targets for each epi week into a view with the relevant data. The resource_target table contains planning targets. Planning targets are typically set at the beginning of a spray season.</div>
+This view aggregates the resource_target table, converting the targets for each epi week into a view with the relevant data. The resource_target table contains planning targets. Planning targets are typically set at the beginning of a spray season.
 
 DateGroup
 
-<div>This view aggregates dates from all 3 spray levels.</div>
+This view aggregates dates from all 3 spray levels.
 
 plannedTeamRollup
 
@@ -54,11 +54,9 @@ plannedTeamRollup
 
 PostProcess
 
-<div>While the post processing phase is defined for all QueryBuilders, it is only overridden by the IRS query builder. The postProcess function is segregated into 3 different sections: operatorAggregation, teamAggregation, and areaAggregation. If the query contains selectables for one of these levels then a new IRSQB is instiantiated and used to aggregate the planning targets. This new IRSQB pulls from the planning table (resource_target, aggregated into ResourceTargetView). The initial IRSQB is then modified to only contain the actuals (targets and activity) and it is then joined with the initial IRSQB, effectively joining the planning with the actuals.</div>
+While the post processing phase is defined for all QueryBuilders, it is only overridden by the IRS query builder. The postProcess function is segregated into 3 different sections: operatorAggregation, teamAggregation, and areaAggregation. If the query contains selectables for one of these levels then a new IRSQB is instiantiated and used to aggregate the planning targets. This new IRSQB pulls from the planning table (resource_target, aggregated into ResourceTargetView). The initial IRSQB is then modified to only contain the actuals (targets and activity) and it is then joined with the initial IRSQB, effectively joining the planning with the actuals.
 
 ### The Final Resultant Query
-
-<div>
 
 <pre>WITH RECURSIVE geo_displayLabel AS (
 SELECT geo.id, geo_id, COALESCE( geoLabel.m_alaria_default_locale, geoLabel.default_locale) || ' (' || 
@@ -199,10 +197,8 @@ AND (abstract_spray_2.spray_date) <= (insecticideView.end_date)) 
 WHERE insecticide_brand_3.id = insecticide_brand_3_active_ingredient.id
 AND insecticide_brand_3.id = (abstract_spray_2.brand)</pre>
 
-</div>
-
-<div>Its important to note that when running these queries in PGAdmin, you need to set the search path before running them:</div>
+Its important to note that when running these queries in PGAdmin, you need to set the search path before running them:
 
 <pre>set search_path TO ddms;</pre>
 
-<div>This is because the data lives within the _ddms_ schema.</div>
+This is because the data lives within the `ddms` schema.
