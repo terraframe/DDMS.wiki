@@ -33,7 +33,7 @@ A Tag Manager `account is a sub-account under your general Google account. You c
 4.  Select the 'web' obtion at the bottom and click 'create'.
 
 **NOTE:** After hitting 'create' and accepting the terms of service a modal will appear with the title "Install Google Tag Manager". You can access this information later from the administration section of the new account so you can safely close this modal to keep going or copy the Tag Manger ID now because you'll need it later.  The ID is in the format GTM-xxxxxxx.  
-![](https://www.assembla.com/spaces/MDSS/documents/d7oFbiuFSr6iPhdmr6CpXy/download/d7oFbiuFSr6iPhdmr6CpXy)  
+![](https://raw.githubusercontent.com/terraframe/DDMS/master/documents/wiki/tagmanager/install.png)  
 
 _**<span style="color:#808080">Google Docs Reference: [https://support.google.com/tagmanager/answer/6103696](https://support.google.com/tagmanager/answer/6103696)</span>**_  
 
@@ -73,7 +73,7 @@ Your Google Tag Manager account must be registered with DDMS to configure the ba
     *   You can find your Google Analytics ID by navigating to 'Admin/Property Settings' from you Google Analytics account. The tracking ID should be at the top.
 4.  Save and start DDMS.
 
-![](https://www.assembla.com/spaces/MDSS/documents/cbvikeuGur6inSdmr6bg7m/download/cbvikeuGur6inSdmr6bg7m)
+![](https://raw.githubusercontent.com/terraframe/DDMS/master/documents/wiki/tagmanager/manager.png)
 
 ### 7\. Validate The Tag Manager Setup
 
@@ -84,4 +84,4 @@ When setup correctly events configured in the container configuration will be tr
 3.  In another tab, log in to DDMS and create a new Kaleidoscope. 
 4.  Go back to the Google Analytics tab and verify that an event was registered with Event Category equal to 'Kaleidoscopes' and Event Action equal to 'Create New'.
 
-![](https://www.assembla.com/spaces/MDSS/documents/blQsx0uG8r6jBddmr6bg7m/download/blQsx0uG8r6jBddmr6bg7m)
+![](https://raw.githubusercontent.com/terraframe/DDMS/master/documents/wiki/tagmanager/ga-createnew.png)
