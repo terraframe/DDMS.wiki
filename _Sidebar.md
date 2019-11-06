@@ -10,6 +10,7 @@
   * [Area Planned Targets][apt]
   * [Rollups][rollups]
 * [Runway Metadata Update Process][rwmetadataupdate]
+* [About Merg Form][aboutmergform]
 
 
 [apt]: https://github.com/terraframe/DDMS/wiki/Area-Planned-Targets
@@ -23,3 +24,4 @@
 [tagmanager]: https://github.com/terraframe/DDMS/wiki/Google-Tag-Manager-Setup
 [odkenv]: https://github.com/terraframe/DDMS/wiki/ODK-Environment-Setup
 [howgrids]: https://github.com/terraframe/DDMS/wiki/How-Grids-Work
+[aboutmergform]: https://github.com/terraframe/DDMS/wiki/About-Merg-Form
