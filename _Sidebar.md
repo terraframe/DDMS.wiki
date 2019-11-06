@@ -14,7 +14,7 @@
 * [About Merg Form][aboutmergform]
 
 
-[[settingUpDev]]: https://github.com/terraframe/DDMS/wiki/Setting-Up-A-Development-Environment
+[settingUpDev]: https://github.com/terraframe/DDMS/wiki/Setting-Up-A-Development-Environment
 [apt]: https://github.com/terraframe/DDMS/wiki/Area-Planned-Targets
 [irsandqb]: https://github.com/terraframe/DDMS/wiki/IRS-And-Query-Builders
 [rollups]: https://github.com/terraframe/DDMS/wiki/Rollups
