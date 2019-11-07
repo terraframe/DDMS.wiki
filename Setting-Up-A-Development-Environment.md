@@ -53,7 +53,7 @@ Do not ever commit these changes.
 
 ## Build your database
 
-The DDMS database can be built from a backup using a class called the BackupDevImporter. This Java class will restore the backup and patch it using your latest metadata and localization / term data / etc. Any required generated source will be extracted to src/backup. After running this class, the updates can be deployed to Tomcat using our ant build system.
+The DDMS database can be built from a backup using a class called the [BackupDevImporter](https://github.com/terraframe/DDMS/blob/master/DDMS/src/server/dss/vector/solutions/util/BackupDevImporter.java). This Java class will restore the backup and patch it using your latest metadata and localization / term data / etc. Any required generated source will be extracted to src/backup. After running this class, the updates can be deployed to Tomcat using our ant build system.
 
 1. Add your password to a ~/.pgpass file with host 127.0.0.1 (NOT LOCALHOST) that the psql import process will use when importing the sql files. If your pgpass file doesn't exist, that is OK. Just create the file, and put this line in it:
     `127.0.0.1:5432:mdssdevelop:mdssdevelop:mdssdevelop`
