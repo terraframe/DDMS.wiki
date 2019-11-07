@@ -73,4 +73,4 @@ The DDMS database can be built from a backup using a class called the [BackupDev
 
 The primary build system of the DDMS is ant. There is a launch in `DDMS/launches` called `DDMS - Deploy.launch`. Run this launch and it will deploy the DDMS to your Tomcat which you configured earlier in `profiles/default/common/terraframe.properties`.
 
-Once the deploy finishes, open up a terminal and cd to the tomcat/bin directory. Run the startup.sh to start tomcat, and shutdown.sh to stop it.
+Once the deploy finishes, open up a terminal and cd to the tomcat/bin directory. Run the startup.sh to start tomcat, and shutdown.sh to stop it. The webserver will be available at `http://localhost:8080/DDMS`.
