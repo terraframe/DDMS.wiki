@@ -51,5 +51,26 @@ The DDMS Github project currently uses git lfs. Mostly that is to support the bu
 
 Do not ever commit these changes.
 
-## 3\. Build your database
+## Build your database
 
+The DDMS database can be built from a backup using a class called the BackupDevImporter. This Java class will restore the backup and patch it using your latest metadata and localization / term data / etc. Any required generated source will be extracted to src/backup. After running this class, the updates can be deployed to Tomcat using our ant build system.
+
+1. Add your password to a ~/.pgpass file with host 127.0.0.1 (NOT LOCALHOST) that the psql import process will use when importing the sql files. If your pgpass file doesn't exist, that is OK. Just create the file, and put this line in it:
+    `127.0.0.1:5432:mdssdevelop:mdssdevelop:mdssdevelop`
+
+    Make sure to chmod it: sudo chmod 600 ~/.pgpass
+2. Create user mdssdevelop
+3. Create a new database of name mdssdevelop with owner: mdssdevelop
+4. Modify your database search_path to ddms,public: `ALTER DATABASE mdssdevelop SET search_path=ddms,public;` alternatively: `ALTER ROLE mdssdeploy SET search_path = ddms,public;`
+5. Install the postgis extension: CREATE EXTENSION postgis;
+6. Set your databaseBinDirectory in database.properties
+    1. On mac with the postgres app mine resolves to: /Applications/Postgres.app/Contents/Versions/9.6/bin
+7. Build your DDMS project using Eclipse
+8. Create an Eclipse launch to run the BackupDevImporter. Set the first and only argument as an absolute path to the backup zip on the filesystem.
+9. Compile and deploy the new source we just loaded from the backup to your tomcat server
+
+## Deploy and run Tomcat
+
+The primary build system of the DDMS is ant. There is a launch in `DDMS/launches` called `DDMS - Deploy.launch`. Run this launch and it will deploy the DDMS to your Tomcat which you configured earlier in `profiles/default/common/terraframe.properties`.
+
+Once the deploy finishes, open up a terminal and cd to the tomcat/bin directory. Run the startup.sh to start tomcat, and shutdown.sh to stop it.
