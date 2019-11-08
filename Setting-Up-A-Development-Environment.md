@@ -51,6 +51,7 @@ The DDMS Github project currently uses git lfs. Mostly that is to support the bu
 5. Set your databaseBinDirectory in database.properties
     1. On mac with the postgres app mine resolves to: /Applications/Postgres.app/Contents/Versions/9.6/bin
 6. Change your site to the site of the backup. This means setting the `domain` property in `terraframe.properties`. If you don't know the site of your backup, try setting it to `0.mdss.ivcc.com`. When the backup import runs, if you get an error of `com.runwaysdk.dataaccess.SiteException`, it will tell you what site to use.
+7. Set `default` in `profiles/default/server/vault.properties` to the path of your DDMS project / vault.
 
 Do not ever commit these changes.
 
