@@ -67,7 +67,8 @@ The DDMS database can be built from a backup using a class called the [BackupDev
 2. Create user mdssdevelop
 3. Create a new database of name mdssdevelop with owner: mdssdevelop
 4. Modify your database search_path to ddms,public: `ALTER DATABASE mdssdevelop SET search_path=ddms,public;` alternatively: `ALTER ROLE mdssdeploy SET search_path = ddms,public;`
-5. Install the postgis extension: CREATE EXTENSION postgis;
+5. Install the postgis extension: `CREATE EXTENSION postgis;`
+6. Install another extension: `CREATE EXTENSION fuzzystrmatch`
 6. Build your DDMS project using Eclipse
 7. Create an Eclipse launch to run the BackupDevImporter. Set the first and only argument as an absolute path to the backup zip on the filesystem.
 8. Compile and deploy the new source we just loaded from the backup to your tomcat server
