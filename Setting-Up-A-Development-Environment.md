@@ -65,9 +65,10 @@ The DDMS database can be built from a backup using a class called the [BackupDev
 5. Install the postgis extension: CREATE EXTENSION postgis;
 6. Set your databaseBinDirectory in database.properties
     1. On mac with the postgres app mine resolves to: /Applications/Postgres.app/Contents/Versions/9.6/bin
-7. Build your DDMS project using Eclipse
-8. Create an Eclipse launch to run the BackupDevImporter. Set the first and only argument as an absolute path to the backup zip on the filesystem.
-9. Compile and deploy the new source we just loaded from the backup to your tomcat server
+7. Change your site to the site of the backup. This means setting the `domain` property in `terraframe.properties`. If you don't know the site of your backup, try setting it to `0.mdss.ivcc.com`. When the backup import runs, if you get an error of `com.runwaysdk.dataaccess.SiteException`, it will tell you what site to use.
+8. Build your DDMS project using Eclipse
+9. Create an Eclipse launch to run the BackupDevImporter. Set the first and only argument as an absolute path to the backup zip on the filesystem.
+10. Compile and deploy the new source we just loaded from the backup to your tomcat server
 
 ## Deploy and run Tomcat
 
