@@ -48,6 +48,9 @@ The DDMS Github project currently uses git lfs. Mostly that is to support the bu
 2. Set a path to your tomcat installation by setting `deploy.root` in `profiles/default/common/terraframe.properties`
 3. Set a path to your DDMS project by setting `local.root` in `profiles/default/common/terraframe.properties`
 4. If you need to change your database port you may do so in `profiles/default/server/database.properties`
+5. Set your databaseBinDirectory in database.properties
+    1. On mac with the postgres app mine resolves to: /Applications/Postgres.app/Contents/Versions/9.6/bin
+6. Change your site to the site of the backup. This means setting the `domain` property in `terraframe.properties`. If you don't know the site of your backup, try setting it to `0.mdss.ivcc.com`. When the backup import runs, if you get an error of `com.runwaysdk.dataaccess.SiteException`, it will tell you what site to use.
 
 Do not ever commit these changes.
 
@@ -63,12 +66,9 @@ The DDMS database can be built from a backup using a class called the [BackupDev
 3. Create a new database of name mdssdevelop with owner: mdssdevelop
 4. Modify your database search_path to ddms,public: `ALTER DATABASE mdssdevelop SET search_path=ddms,public;` alternatively: `ALTER ROLE mdssdeploy SET search_path = ddms,public;`
 5. Install the postgis extension: CREATE EXTENSION postgis;
-6. Set your databaseBinDirectory in database.properties
-    1. On mac with the postgres app mine resolves to: /Applications/Postgres.app/Contents/Versions/9.6/bin
-7. Change your site to the site of the backup. This means setting the `domain` property in `terraframe.properties`. If you don't know the site of your backup, try setting it to `0.mdss.ivcc.com`. When the backup import runs, if you get an error of `com.runwaysdk.dataaccess.SiteException`, it will tell you what site to use.
-8. Build your DDMS project using Eclipse
-9. Create an Eclipse launch to run the BackupDevImporter. Set the first and only argument as an absolute path to the backup zip on the filesystem.
-10. Compile and deploy the new source we just loaded from the backup to your tomcat server
+6. Build your DDMS project using Eclipse
+7. Create an Eclipse launch to run the BackupDevImporter. Set the first and only argument as an absolute path to the backup zip on the filesystem.
+8. Compile and deploy the new source we just loaded from the backup to your tomcat server
 
 ## Deploy and run Tomcat
 
