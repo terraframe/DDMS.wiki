@@ -1,5 +1,6 @@
 # DDMS
 * [Setting up a Development Environment][settingUpDev]
+* [Building the DDMS][buildingddms]
 * [Geoprism BIRT Javascript][birtjavascript]
 * [Offline Basemap Management][offlinebasemap]
 * [DHIS2 Environment Setup][dhis2env]
@@ -12,8 +13,10 @@
   * [Rollups][rollups]
 * [Runway Metadata Update Process][rwmetadataupdate]
 * [About Merg Form][aboutmergform]
+* [About Reloadable Infection][aboutreload]
 
 
+[buildingddms]: https://github.com/terraframe/DDMS/wiki/Building-the-DDMS
 [settingUpDev]: https://github.com/terraframe/DDMS/wiki/Setting-Up-A-Development-Environment
 [apt]: https://github.com/terraframe/DDMS/wiki/Area-Planned-Targets
 [irsandqb]: https://github.com/terraframe/DDMS/wiki/IRS-And-Query-Builders
@@ -27,3 +30,4 @@
 [odkenv]: https://github.com/terraframe/DDMS/wiki/ODK-Environment-Setup
 [howgrids]: https://github.com/terraframe/DDMS/wiki/How-Grids-Work
 [aboutmergform]: https://github.com/terraframe/DDMS/wiki/About-Merg-Form
+[aboutreload]: https://github.com/terraframe/DDMS/wiki/About-Reloadable-Infection
