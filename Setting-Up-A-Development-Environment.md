@@ -26,11 +26,11 @@ The DDMS currently only supports PostgreSQL 9.5.
 ## Install Tomcat 8.5
 
 1. Download and extract Tomcat 8.5 to a local directory on your filesystem. Do not use Eclipse WTP to download and manage Tomcat, our ant scripts do not support it.
-2. [Download GeoServer 2.9.1 from here](https://raw.githubusercontent.com/terraframe/DDMS/master/installer-stage/tomcat/webapps/geoserver-2.9.1.war) and place it into Tomcat's webapps directory.
-3. [Download ODK Aggregate from here](https://raw.githubusercontent.com/terraframe/DDMS/master/installer-stage/tomcat/webapps/ODKAggregate.war) and place it into Tomcat's webapps directory. Rename the war file to be 'DDMSMobile.war'. 
+2. [Download GeoServer 2.9.1 from here](https://raw.githubusercontent.com/terraframe/DDMS/master/build/thirdparty/tomcat/webapps/geoserver-2.9.1.war) and place it into Tomcat's webapps directory.
+3. [Download ODK Aggregate from here](https://raw.githubusercontent.com/terraframe/DDMS/master/build/thirdparty/tomcat/webapps/ODKAggregate.war) and place it into Tomcat's webapps directory. Rename the war file to be 'DDMSMobile.war'. 
 4. Download these jars and place them into your `tomcat/lib` directory.
-    * [credentialsSingleton.jar](https://raw.githubusercontent.com/terraframe/DDMS/master/installer-stage/tomcat/tomcat64/lib/credentialsSingleton.jar)
-    * [runwaysdk-tomcatcl](https://raw.githubusercontent.com/terraframe/DDMS/master/installer-stage/tomcat/tomcat64/lib/runwaysdk-tomcatcl-2.0.5.jar)
+    * [credentialsSingleton.jar](https://raw.githubusercontent.com/terraframe/DDMS/master/build/thirdparty/tomcat/tomcat64/lib/credentialsSingleton.jar)
+    * [runwaysdk-tomcatcl](https://raw.githubusercontent.com/terraframe/DDMS/master/build/thirdparty/tomcat/tomcat64/lib/runwaysdk-tomcatcl-2.0.5.jar)
 
 ## Download and Load the DDMS Into Eclipse
 
