@@ -1,6 +1,7 @@
 # DDMS
 * [Setting up a Development Environment][settingUpDev]
 * [Building the DDMS][buildingddms]
+* [Notes about properties files][propertiesnotes]
 * [Geoprism BIRT Javascript][birtjavascript]
 * [Offline Basemap Management][offlinebasemap]
 * [DHIS2 Environment Setup][dhis2env]
@@ -15,7 +16,7 @@
 * [About Merg Form][aboutmergform]
 * [About Reloadable Infection][aboutreload]
 
-
+[propertiesnotes]: https://github.com/terraframe/DDMS/wiki/Notes-about-properties-files
 [buildingddms]: https://github.com/terraframe/DDMS/wiki/Building-the-DDMS
 [settingUpDev]: https://github.com/terraframe/DDMS/wiki/Setting-Up-A-Development-Environment
 [apt]: https://github.com/terraframe/DDMS/wiki/Area-Planned-Targets
