@@ -1,4 +1,5 @@
 # DDMS
+* [Creating a New Installation][newInstall]
 * [Setting up a Development Environment][settingUpDev]
 * [Building the DDMS][buildingddms]
 * [Notes about properties files][propertiesnotes]
@@ -16,6 +17,7 @@
 * [About Merg Form][aboutmergform]
 * [About Reloadable Infection][aboutreload]
 
+[newInstall]: https://github.com/terraframe/DDMS/wiki/Creating-a-New-Installation
 [propertiesnotes]: https://github.com/terraframe/DDMS/wiki/Notes-about-properties-files
 [buildingddms]: https://github.com/terraframe/DDMS/wiki/Building-the-DDMS
 [settingUpDev]: https://github.com/terraframe/DDMS/wiki/Setting-Up-A-Development-Environment
