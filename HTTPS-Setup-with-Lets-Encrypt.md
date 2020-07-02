@@ -18,24 +18,21 @@ This guide requires the installation and setup of a few pieces of software. Addi
 3.  Set a command line environment variable to your email address. This should be the email address for a technical support staff in your organization. Ideally this should be set to a 'virtual' email address which is forwarded to many different people (e.g. admin@terraframe.com).
 
     `SET EMAIL=changeme@yourorg.net`
-4.  Set a command line environment variable to your keystore password. Your keystore password is a password that you should create and specify as part of your SSL keystore generation process. I recommend creating one with a secure password generator, and then securing it in your company's password vault using standard password management procedures as mandated by your company protocol (lastpass is my favorite). If you don't care about security, the default is `changeit`.
-
-    `SET KEYSTORE_PASSWORD=changeit`
-5.  We highly recommend downloading the latest version of the Java SDK for use in creating these SSL keys. This is because it must have all of the current authenticated keys.
+4.  We highly recommend downloading the latest version of the Java SDK for use in creating these SSL keys. This is because it must have all of the current authenticated keys.
     *   Download the Java JDK from: <a href="">http://www.oracle.com/technetwork/java/javase/downloads/index.html</a>
     *   Install to C:\ssl-working\jdk
     *   If it asks for another path (for Java), you may point that to C:\ssl-working\java
-6.  Download acme_client.jar. This guide was designed to work with version 3.0.1.
+5.  Download acme_client.jar. This guide was designed to work with version 3.0.1.
 
     *   [https://github.com/porunov/acme_client/releases](https://github.com/porunov/acme_client/releases)
     *   Save this file as
 
         `C:\ssl-working\acme_client.jar`
-7.  Install OpenSSL.
+6.  Install OpenSSL.
 
     *   [Download OpenSSL here.](http://gnuwin32.sourceforge.net/packages/openssl.htm)
     *   Install it to C:\ssl-working\GnuWin32
-8.  If you encounter any errors when generating your certificates, a log file may be generated in `C:\var\log\acme\acme.log`. You may look at this log file for more information, and if you're asking your support staff for help **be sure to include this log file!**
+7.  If you encounter any errors when generating your certificates, a log file may be generated in `C:\var\log\acme\acme.log`. You may look at this log file for more information, and if you're asking your support staff for help **be sure to include this log file!**
 
 # Generate and Download PEM Certificates
 
@@ -49,9 +46,9 @@ If you encounter problems you may [refer to the troubleshooting guide here](http
     *   If Windows says the file does not exist, this file may also be located at `C:\ssl-working\jdk\lib\security\cacerts`
 3.  Generate the private/public certificate in the keystore with the CN of the domain. The `validity` parameter here may be adjusted if you would like to change how long your domain key is valid. We have specified it to be valid for one year.
     *   `C:\ssl-working\jdk\bin\keytool -genkeypair -alias %DOMAIN% -keyalg RSA -validity 365 -keysize 2048 -keystore cacerts.jks -dname CN=%DOMAIN% -storepass changeit`
-    *   If it asks for a key password, type in your keystore password which we set to an environment variable in Prerequsities
+    *   If it asks for a key password hit enter
 4.  Generate a certificate signing request (CSR):
-    *   `C:\ssl-working\jdk\bin\keytool -certreq -alias %DOMAIN% -keystore cacerts.jks -file %DOMAIN%.csr -storepass %KEYSTORE_PASSWORD% -ext san=dns:%DOMAIN%`
+    *   `C:\ssl-working\jdk\bin\keytool -certreq -alias %DOMAIN% -keystore cacerts.jks -file %DOMAIN%.csr -storepass changeit -ext san=dns:%DOMAIN%`
     *   A file named `%DOMAIN%.csr` should now exist in C:\ssl-working
 5.  Register your CA user account (notice that we agree to Subscriber Agreement but it is suggested to read it before agreeing):
 
@@ -117,10 +114,10 @@ If you encounter problems you may [refer to the troubleshooting guide here](http
 
     2.  Import the intermediate certificate into the keystore.
 
-        `C:\ssl-working\jdk\bin\keytool.exe -importcert -alias LE_INTERMEDIATE -keystore cacerts.jks -storepass %KEYSTORE_PASSWORD% -file .\letsencrypt.pem`
+        `C:\ssl-working\jdk\bin\keytool.exe -importcert -alias LE_INTERMEDIATE -keystore cacerts.jks -storepass changeit -file .\letsencrypt.pem`
 2.  Import the signed certificate chain into the keystore
 
-    `C:\ssl-working\jdk\bin\keytool.exe -importcert -alias %DOMAIN% -keystore cacerts.jks -storepass %KEYSTORE_PASSWORD% -file .\certdir\fullchain.pem`
+    `C:\ssl-working\jdk\bin\keytool.exe -importcert -alias %DOMAIN% -keystore cacerts.jks -storepass changeit -file .\certdir\fullchain.pem`
 3.  (Optional) You may verify that the certificates were added to the keystore by
 
     `C:\ssl-working\jdk\bin\keytool.exe -list -keystore cacerts.jks -alias %DOMAIN%`
@@ -132,7 +129,7 @@ Once the user has a signed keystore it is pretty easy to setup tomcat to use HTT
 1.  Check Enable HTTPS. 
 2.  For the keystore location set it to `C:/ssl-working/cacerts.jks`
 3.  For the keystore alias type in the name of the alias for the signed certificate in the keystore. You specified this in the `DOMAIN` environment variable as part of the prerequisites section of this documentation.
-4.  For the keystore pass type in the password of the keystore. You specified this in the `KEYSTORE_PASSWORD` environment variable as part of the prerequisites section of this documentation.
+4.  For the keystore pass type in changeit.
 
 Start Tomcat.  If you access the server from localhost or 127.0.0.1 your web browser will say the certifcate is invalid because the certificate is for the domain name and not localhost.  
 
