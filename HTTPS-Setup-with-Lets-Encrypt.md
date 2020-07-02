@@ -22,7 +22,7 @@ This guide requires the installation and setup of a few pieces of software. Addi
 
     `SET KEYSTORE_PASSWORD=changeit`
 5.  We highly recommend downloading the latest version of the Java SDK for use in creating these SSL keys. This is because it must have all of the current authenticated keys.
-    *   Download the Java SDK from: <a href="">http://www.oracle.com/technetwork/java/javase/downloads/index.html</a>
+    *   Download the Java JDK from: <a href="">http://www.oracle.com/technetwork/java/javase/downloads/index.html</a>
     *   Install to C:\ssl-working\jdk
     *   If it asks for another path (for Java), you may point that to C:\ssl-working\java
 6.  Download acme_client.jar. This guide was designed to work with version 3.0.1.
@@ -35,7 +35,7 @@ This guide requires the installation and setup of a few pieces of software. Addi
 
     *   [Download OpenSSL here.](http://gnuwin32.sourceforge.net/packages/openssl.htm)
     *   Install it to C:\ssl-working\GnuWin32
-8.  If you encounter any errors during this process, a log file may be generated in `C:\var\log\acme\acme.log`. You may look at this log file for more information, and if you're asking your support staff for help **be sure to include this log file!**
+8.  If you encounter any errors when generating your certificates, a log file may be generated in `C:\var\log\acme\acme.log`. You may look at this log file for more information, and if you're asking your support staff for help **be sure to include this log file!**
 
 # Generate and Download PEM Certificates
 
@@ -46,9 +46,10 @@ If you encounter problems you may [refer to the troubleshooting guide here](http
     *   `C:\ssl-working\GnuWin32\bin\openssl.exe genrsa -out C:\ssl-working\account.key 2048`
 2.  Copy the default cacerts keystore included in the jdk to the ssl-working directory.
     *   `copy C:\ssl-working\jdk\jre\lib\security\cacerts cacerts.jks`
+    *   If Windows says the file does not exist, this file may also be located at `C:\ssl-working\jdk\lib\security\cacerts`
 3.  Generate the private/public certificate in the keystore with the CN of the domain. The `validity` parameter here may be adjusted if you would like to change how long your domain key is valid. We have specified it to be valid for one year.
-    *   `C:\ssl-working\jdk\bin\keytool -genkeypair -alias %DOMAIN% -keyalg RSA -validity 365 -keysize 2048 -keystore cacerts.jks -dname CN=%DOMAIN% -storepass %KEYSTORE_PASSWORD%`
-    *   If it asks for a key password hit enter to use the same password as the keystore.
+    *   `C:\ssl-working\jdk\bin\keytool -genkeypair -alias %DOMAIN% -keyalg RSA -validity 365 -keysize 2048 -keystore cacerts.jks -dname CN=%DOMAIN% -storepass changeit`
+    *   If it asks for a key password, type in your keystore password which we set to an environment variable in Prerequsities
 4.  Generate a certificate signing request (CSR):
     *   `C:\ssl-working\jdk\bin\keytool -certreq -alias %DOMAIN% -keystore cacerts.jks -file %DOMAIN%.csr -storepass %KEYSTORE_PASSWORD% -ext san=dns:%DOMAIN%`
     *   A file named `%DOMAIN%.csr` should now exist in C:\ssl-working
