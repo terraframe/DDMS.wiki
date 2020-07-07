@@ -182,6 +182,12 @@ This certification renewal process must be repeated every 60-90 days as per [lim
 
 9.  Perform any necessary data backup procedures as documented in the [Backup Critical Files](#backup_critical_files) section.
 
+
+You may also use this script to somewhat automate the renewal process:
+
+https://github.com/terraframe/DDMS/blob/master/build/ssl-renew.bat
+
+
 # References
 
 1.  [Java ACME Client Documentation](https://github.com/porunov/acme_client/wiki)
