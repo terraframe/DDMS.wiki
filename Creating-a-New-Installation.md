@@ -43,7 +43,7 @@ We recommend saving these backups on a cloud server, such as Dropbox or Google D
 
 ![](https://github.com/terraframe/DDMS/blob/master/documents/wiki/creating-new-installation/scheduler-createtask.png?raw=true)
 
-* * Create a new trigger. Configure when you want backups to occur. Here are some sensible defaults:
+* * Create a new trigger. Configure when you want backups to occur. This backup schedule should be performed after any DDMS scheduled jobs (i.e. syncing with ODK) have finished running. Here are some sensible defaults:
 * * * Weekly
 * * * Recur every 1 weeks on Saturday
 
