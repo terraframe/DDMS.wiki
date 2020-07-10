@@ -17,7 +17,7 @@ Before you can begin installation, you will need:
 # Installation
 
 * Download an installer from Releases.
-* Run the DDMS installer on the machine. The installer will guide you through the process of installing the DDMS and all its prerequisite software such as Java, Postgres, and Tomcat.
+* Run the DDMS installer on the machine. The installer will guide you through the process of installing the DDMS and all its prerequisite software such as Java, Postgres, and Tomcat. If you are planning to restore a backup, make sure the name of the installation exactly matches that which is in the backup.
 * We recommend creating a shortcut to the DDMS manager on the desktop of the machine. The DDMS Manager is located at C:\MDSS\manager\manager.bat. Right click on manager.bat and drag it to the desktop. Click "create shortcut".
 * If you want to restore an existing backup on the machine, copy that backup to the hard drive. Open the DDMS manager and restore the backup.
 * If you need to patch your backup, you can download a patcher executable from Releases. Run the patcher the same as you did the installer.
