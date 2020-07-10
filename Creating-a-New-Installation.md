@@ -16,7 +16,46 @@ Before you can begin installation, you will need:
 
 # Installation
 
+* Download an installer from Releases.
 * Run the DDMS installer on the machine. The installer will guide you through the process of installing the DDMS and all its prerequisite software such as Java, Postgres, and Tomcat.
+* We recommend creating a shortcut to the DDMS manager on the desktop of the machine. The DDMS Manager is located at C:\MDSS\manager\manager.bat. Right click on manager.bat and drag it to the desktop. Click "create shortcut".
+* If you want to restore an existing backup on the machine, copy that backup to the hard drive. Open the DDMS manager and restore the backup.
+* If you need to patch your backup, you can download a patcher executable from Releases. Run the patcher the same as you did the installer.
+
+# Configuring HTTPS
 * If you would like to use HTTPS, [follow this guide](https://github.com/terraframe/DDMS/wiki/HTTPS-Setup-with-Lets-Encrypt).
-* If you want the DDMS to start automatically when the server is rebooted, look for the DDMS service in the Windows Services manager and set it to Automatic there.
-* TODO : Automating backups
+
+# Configuring the DDMS to Start On Bootup
+* Search for "Services" and open the Windows Services configuration application.
+* Scroll down in the table until you find a service called "DDMS".
+* Double click on the "DDMS" Service to open the properties for the service.
+* Change the "Startup type" to "Automatic"
+
+![](https://github.com/terraframe/DDMS/blob/master/documents/wiki/creating-new-installation/ddms-service.png?raw=true)
+
+# Automatic Backups
+We recommend saving these backups on a cloud server, such as Dropbox or Google Drive. Dropbox will automatically sync the folder, however Google Drive can also be configured to do this.
+
+* Open the Windows Task Scheduler by searching for "Task Scheduler".
+* On the actions panel at the right, click "Create Task".
+* * Name: Backup DDMS
+* * Run whether user is logged on or not (check)
+
+![](https://github.com/terraframe/DDMS/blob/master/documents/wiki/creating-new-installation/scheduler-createtask.png?raw=true)
+
+* * Create a new trigger. Configure when you want backups to occur. Here are some sensible defaults:
+* * * Weekly
+* * * Recur every 1 weeks on Saturday
+
+![](https://github.com/terraframe/DDMS/blob/master/documents/wiki/creating-new-installation/scheduler-trigger.png?raw=true)
+
+* * Create a new action.
+* * * Start a program
+* * * Program/Script: powershell
+* * * Add arguments (optional): -Command `"powershell -ExecutionPolicy ByPass -NoLogo -NonInteractive -NoProfile -WindowStyle Hidden -File C:\MDSS\manager\manager.ps1 -backupAll C:\Users\Administrator\Dropbox\backups > C:\Users\Administrator\Dropbox\backups\backup.log`"
+* * * You may need to change this command to save to a different location, if you're not using Dropbox.
+
+![](https://github.com/terraframe/DDMS/blob/master/documents/wiki/creating-new-installation/scheduler-actions.png?raw=true)
+
+
+* * Test this new task by right clicking on it in the table and clicking "Run". You can watch it run by looking at the log, which is referenced in the arguments you configured earlier. Additionally, you should see a new backup in the backups directory, referenced in the arguments you configured earlier.
