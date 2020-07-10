@@ -1,5 +1,6 @@
 # DDMS
 * [Creating a New Installation][newInstall]
+* [Basic Server Maintenance][basicServerMaint]
 * [Setting up a Development Environment][settingUpDev]
 * [Building the DDMS][buildingddms]
 * [Notes about properties files][propertiesnotes]
@@ -18,6 +19,7 @@
 * [About Reloadable Infection][aboutreload]
 
 [newInstall]: https://github.com/terraframe/DDMS/wiki/Creating-a-New-Installation
+[basicServerMaint]: https://github.com/terraframe/DDMS/wiki/Basic-Server-Maintenance
 [propertiesnotes]: https://github.com/terraframe/DDMS/wiki/Notes-about-properties-files
 [buildingddms]: https://github.com/terraframe/DDMS/wiki/Building-the-DDMS
 [settingUpDev]: https://github.com/terraframe/DDMS/wiki/Setting-Up-A-Development-Environment
