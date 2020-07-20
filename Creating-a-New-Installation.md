@@ -59,3 +59,12 @@ We recommend saving these backups on a cloud server, such as Dropbox or Google D
 
 
 * * Test this new task by right clicking on it in the table and clicking "Run". You can watch it run by looking at the log, which is referenced in the arguments you configured earlier. Additionally, you should see a new backup in the backups directory, referenced in the arguments you configured earlier.
+
+# Creating a Mirrored Server
+
+It is possible to set up a DDMS installation as a "mirror" server. These mirrored servers are read-only installations which are reset from a "master" server somewhere else.
+
+![](https://github.com/terraframe/DDMS/blob/master/documents/wiki/creating-new-installation/ddms-mirror.png?raw=true)
+
+1. Create a shared folder between the master and the slave server by using a service like Dropbox
+2. If you don't yet have automated backups, do that first. 
