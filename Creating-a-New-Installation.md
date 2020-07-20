@@ -68,7 +68,7 @@ It is possible to set up a DDMS installation as a "mirror" server. These mirrore
 
 1. Create a shared folder between the master and the slave server by using a service like Dropbox
 2. If you don't yet have automated backups, do that first.
-3. Inside your shared folder, create the following directories: logs, transfer. Download this file [backup-and-mirror.bat](https://raw.githubusercontent.com/terraframe/DDMS/master/documents/wiki/creating-new-installation/backup-and-mirror.bat) and save it to your new shared folder directory. As an example, this is what our directory structure looks like:
+3. Inside your shared folder, create the following directories: logs, transfer. Download this file [backup-and-mirror.bat](https://raw.githubusercontent.com/terraframe/DDMS/master/documents/wiki/creating-new-installation/backup-and-mirror.bat) and save it to your new shared folder. As an example, this is what our directory structure looks like:
 
 * C:\Users\Administrator\DDMS
 * * backups
@@ -79,9 +79,13 @@ It is possible to set up a DDMS installation as a "mirror" server. These mirrore
 
 The "ssl" directory contains a backup of the current SSL certificate.
 
-4. Change the command run by the "Backup DDMS" task in the Windows scheduler to instead run backup-and-mirror.bat, like as shown below.
+4. Open the backup-and-mirror.bat file in a text editor (like Notepad++). Set the variables at the top of the batch file to point to your new shared folder.
+
+5. Change the command run by the "Backup DDMS" task in the Windows scheduler to instead run backup-and-mirror.bat, like as shown below.
 
 ![](https://github.com/terraframe/DDMS/blob/master/documents/wiki/creating-new-installation/ddms-mirror-scheduler.png?raw=true)
+
+ * The arguments as shown in the screenshot are " > C:\Users\Administrator\DDMS\logs\backup-and-mirror-task.log". You should change this to point to a path in your shared folder.
 
 ## On the Slave server, perform the following steps
 
