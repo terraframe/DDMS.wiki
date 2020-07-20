@@ -85,6 +85,6 @@ The "ssl" directory contains a backup of the current SSL certificate.
 
 ## On the Slave server, perform the following steps
 
-1. Download login.jsp and replace it with your login.jsp file in C:\MDSS\tomcat\webapps\{app_name}\login.jsp. This will add a notification to your login screen which tells users that this is a read-only slave server.
+1. Download [login.jsp](https://raw.githubusercontent.com/terraframe/DDMS/master/documents/wiki/creating-new-installation/login.jsp) and replace it with your login.jsp file in C:\MDSS\tomcat\webapps\{app_name}\login.jsp. This will add a notification to your login screen which tells users that this is a read-only slave server.
 
 ![](https://github.com/terraframe/DDMS/blob/master/documents/wiki/creating-new-installation/ddms-mirror.png?raw=true)
