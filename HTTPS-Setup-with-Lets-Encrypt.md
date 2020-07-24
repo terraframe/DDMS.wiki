@@ -188,6 +188,14 @@ You may also use this script to somewhat automate the renewal process:
 https://github.com/terraframe/DDMS/blob/master/build/ssl-renew.bat
 
 
+# ODK Quirks
+
+ODK may not work out of the box with SSL / HTTPS. If you have issues with submitting form data, or if you run into an issue while changing a user's password using the ODK management UI, the root cause is that sometimes ODK will forward you back to HTTP even though you're using HTTPS. To fix this issue, open the file C:\MDSS\tomcat\webapps\IndiaddmsMobile\WEB-INF\classes\security.properties and change the following settings:
+
+security.server.secureChannelType=REQUIRES_SECURE_CHANNEL
+security.server.channelType=REQUIRES_SECURE_CHANNEL
+
+
 # References
 
 1.  [Java ACME Client Documentation](https://github.com/porunov/acme_client/wiki)
