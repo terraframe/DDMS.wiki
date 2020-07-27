@@ -89,6 +89,21 @@ The "ssl" directory contains a backup of the current SSL certificate.
 
 ## On the Slave server, perform the following steps
 
-1. Download [login.jsp](https://raw.githubusercontent.com/terraframe/DDMS/master/documents/wiki/creating-new-installation/login.jsp) and replace it with your login.jsp file in C:\MDSS\tomcat\webapps\{app_name}\login.jsp. This will add a notification to your login screen which tells users that this is a read-only slave server.
+* Download [login.jsp](https://raw.githubusercontent.com/terraframe/DDMS/master/documents/wiki/creating-new-installation/login.jsp) and replace it with your login.jsp file in C:\MDSS\tomcat\webapps\{app_name}\login.jsp. This will add a notification to your login screen which tells users that this is a read-only slave server.
 
 ![](https://github.com/terraframe/DDMS/blob/master/documents/wiki/creating-new-installation/ddms-mirror.png?raw=true)
+
+* Download [ddms-mirror-slave.bat](https://github.com/terraframe/DDMS/blob/master/documents/wiki/creating-new-installation/ddms-mirror-slave.bat). Place it in your shared backup folder.
+
+* Open the Windows Task Scheduler by searching for "Task Scheduler".
+* On the actions panel at the right, click "Create Task".
+* * Name: Mirror DDMS
+* * Run whether user is logged on or not (check)
+* * Create a new trigger. Configure when you want backups to occur. This backup schedule should be performed after the DDMS backup Windows scheduled task has finished running.
+
+* * Create a new action.
+* * * Start a program
+* * * Program/Script: batch
+* * * Add arguments (optional): "> C:\Users\Administrator\DDMS\logs\transfer.log"
+* * * You may need to change this command to save to a different location
+* * Test this new task by right clicking on it in the table and clicking "Run". You can watch it run by looking at the log, which is referenced in the arguments you configured earlier. Additionally, you should see a new backup in the backups directory, referenced in the arguments you configured earlier. This task will not run unless there is a ddms backup in the transfer directory already.
