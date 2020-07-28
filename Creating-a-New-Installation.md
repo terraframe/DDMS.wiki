@@ -70,7 +70,7 @@ It is possible to set up a DDMS installation as a "mirror" server. These mirrore
 2. If you don't yet have automated backups, do that first.
 3. Inside your shared folder, create the following directories: logs, transfer. Download this file [backup-and-mirror.bat](https://raw.githubusercontent.com/terraframe/DDMS/master/documents/wiki/creating-new-installation/backup-and-mirror.bat) and save it to your new shared folder. As an example, this is what our directory structure looks like:
 
-* C:\Users\Administrator\DDMS
+* C:\path\to\google-drive
 * * backups
 * * logs
 * * ssl
@@ -85,7 +85,7 @@ The "ssl" directory contains a backup of the current SSL certificate.
 
 ![](https://github.com/terraframe/DDMS/blob/master/documents/wiki/creating-new-installation/ddms-mirror-scheduler.png?raw=true)
 
- * The arguments as shown in the screenshot are " > C:\Users\Administrator\DDMS\logs\backup-and-mirror-task.log". You should change this to point to a path in your shared folder.
+ * The arguments as shown in the screenshot are " > C:\path\to\google-drive\logs\backup-and-mirror-task.log". You should change this to point to a path in your shared folder.
 
 ## On the Slave server, perform the following steps
 
@@ -103,7 +103,6 @@ The "ssl" directory contains a backup of the current SSL certificate.
 
 * * Create a new action.
 * * * Start a program
-* * * Program/Script: batch
-* * * Add arguments (optional): "> C:\Users\Administrator\DDMS\logs\transfer.log"
-* * * You may need to change this command to save to a different location
+* * * Program/Script: C:\path\to\google-drive\DDMS\ddms-mirror-slave.bat
+* * * Add arguments: <your DDMS app name here>
 * * Test this new task by right clicking on it in the table and clicking "Run". You can watch it run by looking at the log, which is referenced in the arguments you configured earlier. Additionally, you should see a new backup in the backups directory, referenced in the arguments you configured earlier. This task will not run unless there is a ddms backup in the transfer directory already.
