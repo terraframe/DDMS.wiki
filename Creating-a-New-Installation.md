@@ -104,5 +104,5 @@ The "ssl" directory contains a backup of the current SSL certificate.
 * * Create a new action.
 * * * Start a program
 * * * Program/Script: C:\path\to\google-drive\DDMS\ddms-mirror-slave.bat
-* * * Add arguments: <your DDMS app name here>
+* * * Add arguments: {your DDMS app name here}
 * * Test this new task by right clicking on it in the table and clicking "Run". You can watch it run by looking at the log, which is referenced in the arguments you configured earlier. Additionally, you should see a new backup in the backups directory, referenced in the arguments you configured earlier. This task will not run unless there is a ddms backup in the transfer directory already.
