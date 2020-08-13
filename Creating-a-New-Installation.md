@@ -87,7 +87,7 @@ The "ssl" directory contains a backup of the current SSL certificate.
 
  * The arguments as shown in the screenshot are " > C:\path\to\google-drive\logs\backup-and-mirror-task.log". You should change this to point to a path in your shared folder.
 
-6. Make sure that the task will always run. On the "Conditions" tab, check the "wake up to run this task" checkbox. On the "Settings" tab, check the "Run task as soon as possible after a scheduled start is missed".
+6. Make sure that the task will always run. On the "Conditions" tab, check the "Wake the computer to run this task" checkbox. On the "Settings" tab, check the "Run task as soon as possible after a scheduled start is missed".
 
 ## On the Slave server, perform the following steps
 
@@ -102,7 +102,7 @@ The "ssl" directory contains a backup of the current SSL certificate.
 * * Name: Mirror DDMS
 * * Run whether user is logged on or not (check)
 * * Create a new trigger. Configure when you want backups to occur. This backup schedule should be performed after the DDMS backup Windows scheduled task has finished running.
-* * Make sure that the task will always run. On the "Conditions" tab, check the "wake up to run this task" checkbox. On the "Settings" tab, check the "Run task as soon as possible after a scheduled start is missed".
+* * Make sure that the task will always run. On the "Conditions" tab, check the "Wake the computer to run this task" checkbox. On the "Settings" tab, check the "Run task as soon as possible after a scheduled start is missed".
 
 * * Create a new action.
 * * * Start a program
