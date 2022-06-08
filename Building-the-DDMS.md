@@ -13,6 +13,9 @@ The DDMS includes a Dockerfile and a docker-compose.yml file in the build direct
 
 # Running the Build
 
+First, make sure that the version is correct for the version you intend to be releasing! You can edit that here:
+https://github.com/terraframe/DDMS/blob/master/build/version.properties
+
 A shell script can be found in `build/build.sh` which can be run with sudo to build the DDMS. It follows these basic steps (run it in a shell from the build directory):
 
 ```
