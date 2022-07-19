@@ -79,7 +79,7 @@ If you encounter problems you may [refer to the troubleshooting guide here](http
     2.  `mkdir C:\MDSS\tomcat\webapps\ROOT\.well-known\acme-challenge`
     3.  `copy C:\ssl-working\well-known\acme-challenge\* C:\MDSS\tomcat\webapps\ROOT\.well-known\acme-challenge\*`
     4.  Verify that file exists: `C:\MDSS\tomcat\webapps\ROOT\.well-known\acme-challenge\RANDOM_FILE_NAME`
-8.  Next we must tell the server to redirect requests on port 8443 to port 80
+8.  Next we must tell the server to accept HTTP requests on port 80
 
     *   Open this file with a text editor: C:\MDSS\tomcat\conf\server.xml. Add the http connector 80 next to the 8080 connector in the file.
 
