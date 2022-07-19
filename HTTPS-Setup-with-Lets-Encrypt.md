@@ -83,7 +83,7 @@ If you encounter problems you may [refer to the troubleshooting guide here](http
 
     *   Open this file with a text editor: C:\MDSS\tomcat\conf\server.xml. Add this new http connector directly below the existing 8080 connector in the file.
 
-        `<Connector connectionTimeout="20000" port="80" protocol="HTTP/1.1" redirectPort="8443"/>`
+        `<Connector connectionTimeout="20000" port="80" protocol="HTTP/1.1" />`
 9.  Verify the challenges for our csr
 
     1.  Open port 80
