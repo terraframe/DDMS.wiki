@@ -81,7 +81,7 @@ If you encounter problems you may [refer to the troubleshooting guide here](http
     4.  Verify that file exists: `C:\MDSS\tomcat\webapps\ROOT\.well-known\acme-challenge\RANDOM_FILE_NAME`
 8.  Next we must tell the server to accept HTTP requests on port 80
 
-    *   Open this file with a text editor: C:\MDSS\tomcat\conf\server.xml. Add the http connector 80 next to the 8080 connector in the file.
+    *   Open this file with a text editor: C:\MDSS\tomcat\conf\server.xml. Add the http connector 80 directly below the 8080 connector in the file.
 
         `<Connector connectionTimeout="20000" port="80" protocol="HTTP/1.1" redirectPort="8443"/>`
 9.  Verify the challenges for our csr
